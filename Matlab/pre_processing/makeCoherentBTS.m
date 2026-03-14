@@ -1,9 +1,12 @@
-function [v_mean, time]= makeCoherentBTS(file_names, radius, with_shear)
-if ~exist('radius', 'var')
-    radius= [];
+function [v_mean, time]= makeCoherentBTS(file_names, radius, with_shear, only_u)
+arguments
+    file_names 
+    radius (1,1) double = []
+    with_shear = false
+    only_u = false
 end
-if ~exist('with_shear', 'var')
-    with_shear= 0;
+if isempty(with_shear)
+    with_shear = false;
 end
 
 if iscell(file_names)
@@ -14,6 +17,9 @@ if iscell(file_names)
 end
 
 [velocity, twrVelocity, y, z, zTwr, ~, ~, ~, ~, dt, zHub, z1,mffws]= readfile_BTS(file_names);
+if only_u
+    velocity(:, 2:2, :, :) = 0;
+end
 
 [Z, Y]= meshgrid(z, y);
 if exist('radius', 'var') && ~isempty(radius)
@@ -42,7 +48,7 @@ else
     v_mean= mean(velocity(:, :, i_rot(:)), 3);
     twrVelocity= repmat(v_mean, 1, 1, size(twrVelocity, 3));
 
-    velocity= repmat(velocity, 1, 1, 2, 2);
+    velocity= repmat(v_mean, 1, 1, 2, 2);
     f_ext= '_coh.bts';
 end
 
