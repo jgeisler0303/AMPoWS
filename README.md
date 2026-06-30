@@ -15,3 +15,5 @@ This set of _Matlab_ code is developed to simplify the simulation of different s
 
 The examples folder of this repository is providing some examples that can be used to generate simulation scenarios using AMPoWS. The _open_FAST_config.xlsx_ sheet is where those scenarios will be defined and the template-input-files will be referred. This sheet has to be placed in the _Matlab_ directory. By running the _Matlab_ script _openFAST_preprocessor.m_ the simulation scenarios in  _open_FAST_config.xlsx_ will be created.
 
+See also the [OpenFAST Preprocessor Quick Guide](PREPROCESSOR_QUICK_GUIDE.md) for more details on how to use the preprocessor and how to fill the configuration sheet.
+

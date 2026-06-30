@@ -16,6 +16,13 @@ if length(imp_param)>1
 else
     slope= 0.005;
 end
+if length(imp_param)>3
+    repeat= asdouble(imp_param{3});
+    hold= asdouble(imp_param{4});
+else
+    repeat= 1;
+    hold= 0;
+end
 
 fprintf(output, '! Wind file for impulse wind at %f m/s\n', URef);
 fprintf(output, '! Time\tWind\tWind\tVert.\tHoriz.\tVert.\tLinV\tGust\n');
@@ -26,14 +33,26 @@ t= 0;
 fprintf(output, '%f\t%f\t%f\t%f\t%f\t%f\t%f\t%f\n', t, v, 0, sind(wind_slope)*v, 0, shear, 0, 0);
 t= trans_time;
 fprintf(output, '%f\t%f\t%f\t%f\t%f\t%f\t%f\t%f\n', t, v, 0, sind(wind_slope)*v, 0, shear, 0, 0);
-v= URef+imp;
-t= trans_time+slope;
-fprintf(output, '%f\t%f\t%f\t%f\t%f\t%f\t%f\t%f\n', t, v, 0, sind(wind_slope)*v, 0, shear, 0, 0);
-t= trans_time + (TMax-trans_time)/2;
-fprintf(output, '%f\t%f\t%f\t%f\t%f\t%f\t%f\t%f\n', t, v, 0, sind(wind_slope)*v, 0, shear, 0, 0);
-v= URef;
-t= trans_time + (TMax-trans_time)/2 + slope;
-fprintf(output, '%f\t%f\t%f\t%f\t%f\t%f\t%f\t%f\n', t, v, 0, sind(wind_slope)*v, 0, shear, 0, 0);
+if repeat>1
+    for i=1:repeat
+        t = t + hold;
+        if t > TMax
+            break
+        end
+        v = v + imp;
+        fprintf(output, '%f\t%f\t%f\t%f\t%f\t%f\t%f\t%f\n', t-hold+slope, v, 0, sind(wind_slope)*v, 0, shear, 0, 0);
+        fprintf(output, '%f\t%f\t%f\t%f\t%f\t%f\t%f\t%f\n', t, v, 0, sind(wind_slope)*v, 0, shear, 0, 0);
+    end
+else        
+    v= URef+imp;
+    t= trans_time+slope;
+    fprintf(output, '%f\t%f\t%f\t%f\t%f\t%f\t%f\t%f\n', t, v, 0, sind(wind_slope)*v, 0, shear, 0, 0);
+    t= trans_time + (TMax-trans_time)/2;
+    fprintf(output, '%f\t%f\t%f\t%f\t%f\t%f\t%f\t%f\n', t, v, 0, sind(wind_slope)*v, 0, shear, 0, 0);
+    v= URef;
+    t= trans_time + (TMax-trans_time)/2 + slope;
+    fprintf(output, '%f\t%f\t%f\t%f\t%f\t%f\t%f\t%f\n', t, v, 0, sind(wind_slope)*v, 0, shear, 0, 0);
+end
 t= TMax;
 fprintf(output, '%f\t%f\t%f\t%f\t%f\t%f\t%f\t%f\n', t, v, 0, sind(wind_slope)*v, 0, shear, 0, 0);
 
