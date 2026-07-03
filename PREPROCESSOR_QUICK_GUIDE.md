@@ -61,7 +61,7 @@ Use one of:
 - `IMP:<cond>` Impulse wind or wind stairs
   - The wind speed starts a the value given in the column `Wind-Speed`.
   - First step of the impulse or stairs is given by the value in `Transient-Event-Time`.
-  - `<cond>` may be up to four values separated by `/`: "`STEP_HEIGHT/SLOPE/REPEAT/HOLD`".
+  - `<cond>` may be up to four values separated by `#`: "`STEP_HEIGHT#SLOPE#REPEAT#HOLD`".
   - `STEP_HEIGHT` is the increase or decrease in wind speed (m/s) for each step.
   - `SLOPE` is the time (s) to ramp to the next step. Default is 0.005 s.
   - `REPEAT` is the number of steps to repeat. Default is 1 which generates an impulse with a step down half way between `Transient-Event-Time` and `Duration`.

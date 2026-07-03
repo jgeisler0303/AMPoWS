@@ -9,7 +9,9 @@ trans_time= asdouble(GetFASTPar(template, '{Transient_Event_Time}'));
 wind_slope= asdouble(GetFASTPar(template, '{Wind_Slope}'));
 shear= asdouble(GetFASTPar(template, '{Shear_Exp}'));
 TMax= asdouble(GetFASTPar(template, 'TMax'));
-imp_param= split(GetFASTPar(template, '{uni-wind-param}'), '/');
+uniwindparam = GetFASTPar(template, '{uni-wind-param}');
+uniwindparam = strrep(uniwindparam, '"', '');
+imp_param= split(uniwindparam, '#');
 imp= asdouble(imp_param{1});
 if length(imp_param)>1
     slope= asdouble(imp_param{2});
