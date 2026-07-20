@@ -1,10 +1,11 @@
 
 % Copyright (c) 2021 Hannah Dentzien, Ove Hagge Ellhöft
-% Copyright (c) 2021 Jens Geisler
+% Copyright (c) 2026 Jens Geisler
 
 function openFAST_preprocessor(conig_file_name, openfast_exe, turbsim_exe)
 
 addpath(fileparts(mfilename('fullpath')))
+addpath(fullfile(fileparts(mfilename('fullpath')), '..', 'external/IECwind-M'))
 
 if ~exist('conig_file_name', 'var')
     [file, path]= uigetfile('*.xls;*.xlsx', 'Select Excel configuration file', 'openFAST_config.xlsx');
@@ -122,11 +123,12 @@ for row_xls = 2:size(DLC_cell,1) % first row contains labels
             %% 2. Write values in templates  
             [template, variations] = ...
                 fill_template(i_DLC, DLC_cell, row_xls, col_start, template, v_combo, v_index, g_index, g_name, gv_index);
-
+            
+            % a file need to vary also when there are variations in its sub-files
             if strcmp(template_name, 'inflowwind')
-                variations= joinVariations(DLC_Set_Info.DLC(row_xls-1).simulation(i_DLC), {'uni_wind', 'turbsim'});
+                variations= joinVariations(variations, DLC_Set_Info.DLC(row_xls-1).simulation(i_DLC), {'uni_wind', 'turbsim'});
             elseif strcmp(template_name, 'maininput')
-                variations= joinVariations(DLC_Set_Info.DLC(row_xls-1).simulation(i_DLC), {'elastodyn', 'servodyn', 'aerodyn', 'inflowwind'});
+                variations= joinVariations(variations, DLC_Set_Info.DLC(row_xls-1).simulation(i_DLC), {'elastodyn', 'servodyn', 'aerodyn', 'inflowwind'});
             end
             DLC_Set_Info.DLC(row_xls-1).simulation(i_DLC).(template_name).variations= variations;
             

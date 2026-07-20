@@ -1,4 +1,4 @@
-# AMPoWS
+# AMPoWS (Automated Massive Processing of Wind Simulations)
 
 This set of _Matlab_ code is developed to simplify the simulation of different scenarios with NREL's opensource turbine-simulation-tool _OpenFAST_. The current version is developed to work with _OpenFAST_ v2.5.0.
 
