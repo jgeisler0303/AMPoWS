@@ -1,9 +1,7 @@
 
 % Copyright (c) 2021 Jens Geisler
 
-function variations= joinVariations(sim, fields)
-
-variations= struct('label', {}, 'value', {}, 'g_value', {}, 'multi', {}, 'group1st', {});
+function variations= joinVariations(variations, sim, fields)
 
 for i= 1:length(fields)
     if ~isfield(sim, fields{i}) || isempty(sim.(fields{i})), continue, end
